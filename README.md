@@ -41,3 +41,25 @@ VP_VNP=formal-math/vp-vnp ./run.sh
 ```
 
 Then compare `build_exit`, `axioms_exit`, the five axiom lines, and the `Statement.lean` hash with `run.log`.
+
+## RiemannMasullo axiom check
+
+A reproduction of the axiom check on [mccorvie/riemann-masullo](https://github.com/mccorvie/riemann-masullo) at commit `ac4d0aebe8d5e7e30ec1129e1c8c1f22981d7594`. This repo does not contain that source, Mathlib, or a Lean cache. Clone the upstream repository yourself if you want to replay the check.
+
+This is a reproduction of the axiom check, not a review of the math. It is an audit of what the proofs rest on, not a review or endorsement of the manuscript.
+
+We ran it with Lean 4.36.0 (`leanprover/lean4:v4.36.0`).
+
+- `cache_exit=0`
+- `build_exit=0`
+- `axioms_exit=0`
+
+`RiemannMasullo.idelicExplicitFormula` depends on `propext`, `Classical.choice`, and `Quot.sound`. `heckeLFunction_zeros_re` depends on those plus `sorryAx`, from the single sorry in `RiemannMasullo.traceFormula_exteriorZeros` (`RiemannMasullo/Ch12_TraceGeometric/Sec5.lean`).
+
+```
+git clone https://github.com/mccorvie/riemann-masullo
+git -C riemann-masullo checkout ac4d0aebe8d5e7e30ec1129e1c8c1f22981d7594
+RIEMANN=riemann-masullo ./run-riemann.sh
+```
+
+Then compare `cache_exit`, `build_exit`, `axioms_exit`, and the two axiom lines with the result above.
